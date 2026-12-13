@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Pulse — Daily Routine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#today" aria-label="Pulse home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 17h6l3.2-8 5.2 15 3.1-7H27" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>pulse<span class="brand-period">.</span></span>
+      </a>
+
+      <div class="sidebar-label">YOUR DAY</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#today" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Today</a>
+        <a class="nav-link" href="#routines"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h12M8 12h12M8 19h12"/><path d="m3 5 1 1 2-2m-3 8 1 1 2-2m-3 8 1 1 2-2"/></svg>My routines</a>
+        <a class="nav-link" href="#habits"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.1-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.9-7 10-7 10Z"/></svg>Habits</a>
+        <a class="nav-link" href="#progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg>Progress</a>
+      </nav>
+
+      <div class="sidebar-label tools-label">PERSONAL</div>
+      <nav class="nav-list">
+        <a class="nav-link" href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.1.9-1.6 2.8-1.4-.5a7.8 7.8 0 0 1-1.6.9l-.2 1.5h-3.2l-.2-1.5a7.8 7.8 0 0 1-1.6-.9l-1.4.5-1.6-2.8 1.1-.9a7.8 7.8 0 0 1 0-1.9l-1.1-.9 1.6-2.8 1.4.5a7.8 7.8 0 0 1 1.6-.9l.2-1.5h3.2l.2 1.5a7.8 7.8 0 0 1 1.6.9l1.4-.5 1.6 2.8-1.1.9a7.8 7.8 0 0 1-.1 1.8Z"/></svg>Settings</a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-tip">
+        <div class="tip-icon" aria-hidden="true">✦</div>
+        <p class="tip-title">One day at<br>a time.</p>
+        <p class="tip-copy">A little progress each day adds up to big results.</p>
+        <a href="#routines">See today's plan <span aria-hidden="true">→</span></a>
+        <div class="tip-orb tip-orb-one"></div><div class="tip-orb tip-orb-two"></div>
+      </div>
+      <div class="sidebar-user">
+        <div class="avatar avatar-photo" role="img" aria-label="Portrait of Alex Morgan"></div>
+        <div class="user-details"><strong>Alex Morgan</strong><span>Building good habits</span></div>
+        <button class="more-button" type="button" aria-label="More account options">···</button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="today">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Pages</span><span class="crumb-slash">/</span><strong>My day</strong></div>
+        <div class="topbar-actions">
+          <div class="day-streak" aria-label="Current streak: 5 days"><span aria-hidden="true">✦</span> 5 day streak</div>
+          <div class="avatar avatar-photo top-avatar" role="img" aria-label="Alex Morgan"></div>
+        </div>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <p class="eyebrow"><span class="status-dot"></span><span id="today-date">YOUR DAILY RESET</span></p>
+          <h1>Make today yours, Alex <span class="wave" aria-hidden="true">✦</span></h1>
+          <p class="welcome-copy">Small routines. A calmer, more intentional day.</p>
+        </div>
+        <a class="date-button" href="#routines"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4m9-4v4M3.5 9.5h17"/></svg>Today</a>
+      </section>
+
+      <section class="stats-grid routine-stats" aria-label="Routine progress">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon steps-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span><span class="stat-change positive" id="done-badge">0 done</span></div>
+          <p class="stat-label">Routines completed</p>
+          <div class="stat-value"><span id="completed-count">0</span><span> / 6 habits</span></div>
+          <div class="stat-footer"><div class="mini-track"><span id="completion-bar" style="width: 0%"></span></div><span id="completion-percent">0%</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon calories-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14.5 9.5 21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5L12 3Z"/></svg></span><span class="stat-change positive">Keep it up</span></div>
+          <p class="stat-label">Current streak</p>
+          <div class="stat-value">5 <span>days</span></div>
+          <div class="stat-footer"><span class="streak-note">You’re building a rhythm ✨</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon heart-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span><span class="stat-change steady">Next up</span></div>
+          <p class="stat-label">Your next routine</p>
+          <div class="stat-value next-routine-value" id="next-routine">Morning reset</div>
+          <div class="stat-footer"><span class="streak-note">Take it at your own pace</span></div>
+        </article>
+        <article class="stat-card quote-card">
+          <div class="stat-top"><span class="stat-icon sleep-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 15.4A8 8 0 0 1 8.6 4.8 8 8 0 1 0 19.2 15.4Z"/></svg></span><span class="quote-spark">✦</span></div>
+          <p class="stat-label">A little reminder</p>
+          <div class="quote-text">Progress, not perfection.</div>
+          <div class="stat-footer"><span class="streak-note">You’re right where you need to be.</span></div>
+        </article>
+      </section>
+
+      <section class="routine-layout" id="routines">
+        <article class="panel routine-panel">
+          <div class="panel-heading routine-heading">
+            <div><h2>Today's routine</h2><p>Check things off as you go — every little win counts.</p></div>
+            <span class="routine-total"><strong id="routine-heading-count">0</strong> / 6 done</span>
+          </div>
+
+          <div class="routine-group">
+            <div class="routine-period"><span class="period-icon morning-icon" aria-hidden="true">☀</span><span><strong>Morning</strong><small>Start slow, start well</small></span><time>7:00 – 9:00</time></div>
+            <label class="routine-item"><input class="habit-checkbox" type="checkbox" data-habit="water"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span><span class="habit-copy"><strong>Drink a glass of water</strong><small>Hydrate before the coffee</small></span><span class="habit-time">7:00 AM</span></label>
+            <label class="routine-item"><input class="habit-checkbox" type="checkbox" data-habit="stretch"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span><span class="habit-copy"><strong>5-minute stretch</strong><small>Wake your body up gently</small></span><span class="habit-time">7:10 AM</span></label>
+            <label class="routine-item"><input class="habit-checkbox" type="checkbox" data-habit="journal"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span><span class="habit-copy"><strong>Write in your journal</strong><small>Set one intention for today</small></span><span class="habit-time">7:20 AM</span></label>
+          </div>
+
+          <div class="routine-group">
+            <div class="routine-period"><span class="period-icon afternoon-icon" aria-hidden="true">☼</span><span><strong>Afternoon</strong><small>A moment for yourself</small></span><time>12:00 – 2:00</time></div>
+            <label class="routine-item"><input class="habit-checkbox" type="checkbox" data-habit="walk"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span><span class="habit-copy"><strong>Take a mindful walk</strong><small>Get some fresh air, even for 10 minutes</small></span><span class="habit-time">12:30 PM</span></label>
+          </div>
+
+          <div class="routine-group evening-group">
+            <div class="routine-period"><span class="period-icon evening-icon" aria-hidden="true">☾</span><span><strong>Evening</strong><small>Wind down and recharge</small></span><time>8:00 – 10:00</time></div>
+            <label class="routine-item"><input class="habit-checkbox" type="checkbox" data-habit="reading"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span><span class="habit-copy"><strong>Read for 15 minutes</strong><small>A few pages instead of a few scrolls</small></span><span class="habit-time">9:00 PM</span></label>
+            <label class="routine-item"><input class="habit-checkbox" type="checkbox" data-habit="screens"><span class="custom-check" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3.5 8 3 3 6-6"/></svg></span><span class="habit-copy"><strong>Put your phone to bed</strong><small>Give yourself a screen-free wind-down</small></span><span class="habit-time">9:30 PM</span></label>
+          </div>
+          <p class="routine-footnote"><span aria-hidden="true">✦</span> Missing a habit is okay. You can always begin again tomorrow.</p>
+        </article>
+
+        <aside class="routine-side">
+          <article class="panel progress-panel" id="progress">
+            <div class="panel-heading"><div><h2>Daily progress</h2><p>Every check is a small win</p></div><span class="panel-spark" aria-hidden="true">✦</span></div>
+            <div class="daily-progress-content">
+              <div class="goal-ring" id="progress-ring" role="img" aria-label="Daily routine progress: 0 percent">
+                <div class="ring-inner"><strong id="ring-percent">0<span>%</span></strong><small>COMPLETED</small></div>
+              </div>
+              <div class="progress-message"><strong id="progress-message-title">A fresh start</strong><span id="progress-message-copy">Your first win is just one check away.</span></div>
+            </div>
+            <div class="progress-breakdown">
+              <div><span class="breakdown-dot morning-dot"></span><span>Morning</span><strong id="morning-count">0/3</strong></div>
+              <div><span class="breakdown-dot afternoon-dot"></span><span>Afternoon</span><strong id="afternoon-count">0/1</strong></div>
+              <div><span class="breakdown-dot evening-dot"></span><span>Evening</span><strong id="evening-count">0/2</strong></div>
+            </div>
+          </article>
+
+          <article class="panel week-panel" id="habits">
+            <div class="panel-heading"><div><h2>This week</h2><p>Show up for yourself</p></div><span class="week-caption">WEEKLY VIEW</span></div>
+            <div class="week-days" aria-label="Weekly habit check-ins">
+              <div class="week-day"><span>M</span><i class="week-check complete">✓</i></div>
+              <div class="week-day"><span>T</span><i class="week-check complete">✓</i></div>
+              <div class="week-day"><span>W</span><i class="week-check complete">✓</i></div>
+              <div class="week-day current"><span>T</span><i class="week-check today-check">•</i></div>
+              <div class="week-day"><span>F</span><i class="week-check">·</i></div>
+              <div class="week-day"><span>S</span><i class="week-check">·</i></div>
+              <div class="week-day"><span>S</span><i class="week-check">·</i></div>
+            </div>
+            <div class="week-message"><span class="week-flame" aria-hidden="true">✦</span><span><strong>3 days in a row!</strong><small>You're building a lovely rhythm.</small></span><span class="week-arrow" aria-hidden="true">↗</span></div>
+          </article>
+
+          <article class="kind-note">
+            <span aria-hidden="true">“</span>
+            <p>You don't have to see the whole staircase. Just take the first step.</p>
+            <small>— MARTIN LUTHER KING JR.</small>
+          </article>
+        </aside>
+      </section>
+
+      <footer class="footer-note">Made for your everyday wins <span aria-hidden="true">♥</span></footer>
+    </main>
+  </div>
+  <script>
+    (function () {
+      var checkboxes = Array.prototype.slice.call(document.querySelectorAll(".habit-checkbox"));
+      var storageKey = "pulse-routines-" + new Date().toLocaleDateString("en-CA");
+      var groups = {
+        morning: ["water", "stretch", "journal"],
+        afternoon: ["walk"],
+        evening: ["reading", "screens"]
+      };
+
+      try {
+        var saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        checkboxes.forEach(function (checkbox) {
+          checkbox.checked = saved.indexOf(checkbox.dataset.habit) !== -1;
+        });
+      } catch (error) {
+        console.warn("Routine progress could not be loaded from local storage.", error);
+      }
+
+      function updateProgress() {
+        var completed = checkboxes.filter(function (checkbox) { return checkbox.checked; });
+        var count = completed.length;
+        var percent = Math.round(count / checkboxes.length * 100);
+        document.getElementById("completed-count").textContent = count;
+        document.getElementById("routine-heading-count").textContent = count;
+        document.getElementById("done-badge").textContent = count + (count === 1 ? " done" : " done");
+        document.getElementById("completion-percent").textContent = percent + "%";
+        document.getElementById("completion-bar").style.width = percent + "%";
+        document.getElementById("ring-percent").innerHTML = percent + "<span>%</span>";
+        document.getElementById("progress-ring").style.background = "conic-gradient(#42a66d 0 " + percent + "%, #edf3ee " + percent + "% 100%)";
+        document.getElementById("progress-ring").setAttribute("aria-label", "Daily routine progress: " + percent + " percent");
+        document.getElementById("morning-count").textContent = completed.filter(function (item) { return groups.morning.indexOf(item.dataset.habit) !== -1; }).length + "/3";
+        document.getElementById("afternoon-count").textContent = completed.filter(function (item) { return groups.afternoon.indexOf(item.dataset.habit) !== -1; }).length + "/1";
+        document.getElementById("evening-count").textContent = completed.filter(function (item) { return groups.evening.indexOf(item.dataset.habit) !== -1; }).length + "/2";
+        var next = checkboxes.find(function (checkbox) { return !checkbox.checked; });
+        document.getElementById("next-routine").textContent = next ? next.closest(".routine-group").querySelector(".routine-period strong").textContent : "All done!";
+        var title = count === checkboxes.length ? "You did it!" : count > 0 ? "Lovely progress" : "A fresh start";
+        var copy = count === checkboxes.length ? "You showed up for yourself today." : count > 0 ? "Keep going, one habit at a time." : "Your first win is just one check away.";
+        document.getElementById("progress-message-title").textContent = title;
+        document.getElementById("progress-message-copy").textContent = copy;
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(completed.map(function (item) { return item.dataset.habit; })));
+        } catch (error) {
+          console.warn("Routine progress could not be saved to local storage.", error);
+        }
+      }
+
+      checkboxes.forEach(function (checkbox) { checkbox.addEventListener("change", updateProgress); });
+      var date = new Date();
+      document.getElementById("today-date").textContent = date.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }).toUpperCase();
+      updateProgress();
+    }());
+  </script>
+</body>
+</html>
